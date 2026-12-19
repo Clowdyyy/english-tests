@@ -255,6 +255,13 @@ function home(){
     out.push(b);
   }
   out.push(el("div","gap"),btn("Смешанный тест, 40 вопросов","main",mixed));
+  if(Object.keys(best).length){
+    let sure=false;
+    out.push(btn("Сбросить результаты","",e=>{
+      if(!sure){sure=true;e.currentTarget.textContent="Точно сбросить? Нажми ещё раз";return}
+      best={};save();home();
+    }));
+  }
   show(...out);
 }
 function mixed(){
