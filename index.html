@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Тесты по английскому</title>
+<style>
+:root{--bg:#f4f6f3;--card:#fff;--ink:#1d2b26;--mut:#5d6b65;--line:#d5ddd8;--acc:#1f6f54;--ok:#dcf2e3;--okl:#2c8a55;--no:#fbe1de;--nol:#c0473a}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1e2724;--ink:#e8efeb;--mut:#9fafa7;--line:#35423d;--acc:#2f8a69;--ok:#1d4030;--okl:#55c288;--no:#4a2522;--nol:#ee8578}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:600px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
+p{margin:0 0 16px}.mut{color:var(--mut);font-size:16px}
+button{font:inherit;color:inherit;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;cursor:pointer;min-height:52px;overflow-wrap:anywhere}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{cursor:default;opacity:1}
+.main{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center;font-weight:600}
+.topic{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.topic span:last-child{color:var(--mut);font-size:15px;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.top button{width:auto;min-height:44px;padding:8px 14px;margin:0;font-size:16px}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-bottom:22px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.q{font-size:22px;line-height:1.4;font-weight:600;margin-bottom:20px}
+.good{background:var(--ok);border-color:var(--okl)}.bad{background:var(--no);border-color:var(--nol)}
+.ex{border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+.big{font-size:52px;font-weight:700;line-height:1.1;margin:12px 0}
+.weak{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
+.gap{height:14px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// Строка: вопрос | правильный | неверные x3 | объяснение. Варианты перемешиваются при показе.
+const RAW = {
+"Passive Voice":`
+This house ___ in 1925.|was built|built|is built|has built|Past Simple Passive: was/were + V3. Дом построили, он не строил сам.
+English ___ all over the world.|is spoken|speaks|is speaking|spoke|Present Simple Passive: am/is/are + V3.
+The letter ___ tomorrow.|will be sent|will send|is sent by|will be sending|Future Simple Passive: will be + V3.
+My car ___ at the moment, so I'm taking the bus.|is being repaired|is repairing|repairs|has repaired|Present Continuous Passive: is being + V3.
+The work ___ already.|has been finished|has finished it|is finishing|had finish|Present Perfect Passive: has/have been + V3.
+When we arrived, the tickets ___ already.|had been sold|had sold|have been sold|are sold|Past Perfect Passive: had been + V3, действие раньше другого прошедшего.
+The room ___ when I came in, so I waited outside.|was being cleaned|was cleaning|is being cleaned|cleaned|Past Continuous Passive: was/were being + V3.
+This book was written ___ Jack London.|by|with|from|of|Автор действия вводится предлогом by.
+The bread was cut ___ a sharp knife.|with|by|from|of|Инструмент вводится предлогом with.
+This exercise must ___ today.|be done|do|is done|been done|Модальный глагол + be + V3.
+I was ___ a present by my grandmother.|given|gave|give|giving|В пассиве нужна третья форма: give – gave – given.
+Where ___ these photos taken?|were|was|did|have|These photos – множественное число: were + V3.
+She ___ her hair cut yesterday.|had|was|did|made|have something done: ей сделали это по её просьбе.
+He is said ___ very rich.|to be|being|be|that he is|Complex Subject: He is said to be...
+Butter ___ from milk.|is made|makes|made|is making|Общий факт: Present Simple Passive.`,
+"If / Conditionals":`
+If you heat ice, it ___.|melts|would melt|melted|would have melted|Zero conditional: общий факт, Present Simple в обеих частях.
+If it ___ tomorrow, we will stay at home.|rains|will rain|rained|would rain|First conditional: после if не ставим will.
+If I ___ you, I would apologise.|were|am|will be|had been|Second conditional: If I were you, I would + V1.
+If I had more money, I ___ a new phone.|would buy|will buy|bought|would have bought|Second conditional: If + Past Simple, would + V1.
+If she had studied harder, she ___ the exam last week.|would have passed|would pass|will pass|had passed|Third conditional: If + Past Perfect, would have + V3.
+If you ___ me yesterday, I would have helped you.|had asked|asked|would ask|have asked|Yesterday, уже не изменить: Third conditional, had + V3.
+You won't pass the test ___ you study.|unless|if|when|because|Unless = if not: «если не».
+If I ___ breakfast this morning, I wouldn't be hungry now.|had eaten|ate|eat|would eat|Смешанный тип: условие в прошлом, результат сейчас.
+I'll call you when I ___ home.|get|will get|got|would get|После when о будущем ставим Present Simple.
+What would you do if you ___ a million dollars?|won|win|will win|would win|Second conditional: после if ставим Past Simple.
+If he ___ the bus, he'll be late.|misses|will miss|had missed|would miss|First conditional: If + Present Simple, will + V1.
+I wish I ___ taller.|were|am|will be|have been|I wish о настоящем: Past Simple (were).
+I wish I ___ so much yesterday.|hadn't eaten|didn't eat|don't eat|wouldn't eat|I wish о прошлом: Past Perfect.
+___ I known about it, I would have come.|Had|If|Have|Did|Инверсия: Had I known = If I had known.
+Take an umbrella in case it ___.|rains|will rain|would rain|rained|После in case о будущем ставим Present Simple.`,
+"Would rather":`
+I would rather ___ at home tonight.|stay|to stay|staying|stayed|would rather + V1 без to, если речь о себе.
+I'd rather walk ___ take a taxi.|than|that|to|from|would rather ... than ...: «скорее..., чем...».
+I'd rather you ___ here now.|didn't smoke|don't smoke|not smoking|won't smoke|Другое лицо, сейчас или в будущем: Past Simple.
+She would rather ___ TV tonight.|not watch|not to watch|doesn't watch|not watching|Отрицание: would rather not + V1.
+I'd rather you ___ tomorrow.|came|coming|will come|to come|would rather + другое лицо + Past Simple, хотя речь о будущем.
+I'd rather you ___ him yesterday.|hadn't told|didn't tell|don't tell|not told|Другое лицо, прошлое: Past Perfect.
+Would you rather ___ tea or coffee?|have|to have|having|had|Would you rather + V1.
+I'd rather ___ to the party last night. It was awful!|not have gone|not go|not to go|didn't go|Сожаление о прошлом, то же лицо: would rather (not) have + V3.
+You had better ___ a doctor.|see|to see|seeing|saw|had better + V1 без to: «тебе лучше бы».
+I prefer tea ___ coffee.|to|than|from|over than|prefer A to B.
+I would prefer ___ at home.|to stay|stay|stayed|than stay|would prefer + to V1, а would rather идёт без to.
+We'd better ___ late for the lesson.|not be|not to be|don't be|not being|Отрицание: had better not + V1.
+"Shall we go out?" – "I'd rather ___."|not|don't|no|not to|Краткий отказ: I'd rather not.
+He would rather read ___ TV.|than watch|than to watch|to watch|than watched|После than в этой конструкции V1 без to.
+My parents would rather I ___ medicine, but I'm studying art.|studied|study to|will study|to study|Другое лицо, настоящее: Past Simple.`,
+"Affirmative / Negative words":`
+There isn't ___ milk in the fridge.|any|some|no|none|В отрицании с not используем any.
+I have ___ money, so I can't buy it.|no|any|none|not|no + существительное: глагол остаётся утвердительным.
+Would you like ___ tea?|some|any|no|none|В вежливых предложениях ставим some.
+I didn't see ___ there.|anybody|nobody|somebody else's|no one|В предложении одно отрицание: didn't + anybody.
+___ knows the answer. It's a mystery.|Nobody|Anybody|Not anybody|None person|Nobody + глагол в единственном числе без not.
+"I like pizza." – "___ do I."|So|Neither|Either|Too|Согласие с утверждением: So do I.
+"I don't like fish." – "___ do I."|Neither|So|Either|Too|Согласие с отрицанием: Neither do I.
+I don't like it ___.|either|too|neither|also|В отрицании «тоже» – either.
+He has ___ been to London. It's his dream.|never|ever|not ever|no|never = «никогда», глагол без not.
+___ of my two brothers can swim.|Neither|None|No|Nobody|Ни один из двух – neither.
+I can hardly ___ you. Speak louder.|hear|not hear|to hear|don't hear|hardly уже имеет отрицательный смысл, второе отрицание не нужно.
+She hasn't finished her work ___.|yet|already|still|just|yet ставим в конце отрицания: «ещё не».
+He speaks ___ French nor German.|neither|either|both|not|neither ... nor: «ни..., ни...».
+Is there ___ in the room? I heard a noise.|anybody|nobody else's|any|none|В обычном вопросе ставим anybody.
+You can take ___ book you like. They are all free.|any|no|none|neither|any в утверждении = «любой».`,
+"Questions":`
+Where ___ she live?|does|do|is|has|Present Simple, she: does + V1.
+Who ___ this picture? It's beautiful.|painted|did paint|did painted|was paint|Вопрос к подлежащему: без did.
+You are a student, ___?|aren't you|are you|don't you|isn't it|Утверждение + отрицательный хвостик.
+She doesn't like milk, ___?|does she|doesn't she|is she|did she|Отрицание + утвердительный хвостик.
+Let's go for a walk, ___?|shall we|will we|don't we|do we|После Let's хвостик всегда shall we.
+I'm late, ___?|aren't I|amn't I|am not I|don't I|Исключение: I am ..., aren't I?
+___ have you lived here? – For ten years.|How long|How many|How far|When|How long: «как долго».
+___ sugar do you need?|How much|How many|How long|How often|Sugar неисчисляемое: how much.
+Could you tell me where ___?|the bank is|is the bank|does the bank|the bank does|Косвенный вопрос: прямой порядок слов.
+What ___ you doing at 8 p.m. yesterday?|were|was|did|are|Past Continuous, you: were.
+___ is this bag? – It's Anna's.|Whose|Who|Who's|Whom|Whose: «чей».
+He has never been to Paris, ___?|has he|hasn't he|is he|does he|never – отрицание, поэтому хвостик утвердительный.
+Close the door, ___?|will you|do you|are you|shall you|После повелительного наклонения: will you.
+What ___ last night? I heard a loud noise.|happened|did happen|did happened|was happen|What – подлежащее, поэтому без did.
+___ do you go to the gym? – Twice a week.|How often|How long|How much|How far|How often: «как часто».`,
+"Exclamations":`
+___ a beautiful day!|What|How|Such|So|What a + прилагательное + исчисляемое существительное.
+___ beautiful she is!|How|What|What a|Such|How + прилагательное без существительного.
+___ interesting book!|What an|What a|How|What|Interesting начинается с гласного звука: an.
+___ terrible weather!|What|What a|How|How a|Weather неисчисляемое, артикля нет.
+___ lovely flowers!|What|What a|How|How a|Множественное число: What без артикля.
+___ fast he runs!|How|What|What a|Such|How + наречие.
+It was ___ a boring film!|such|so|how|very|such a + прилагательное + существительное.
+You are ___ kind!|so|such|such a|what|so + прилагательное без существительного.
+What a clever boy ___!|he is|is he|does he|he does|После восклицания прямой порядок слов.
+___ good advice!|What|What a|How|How a|Advice неисчисляемое, артикля нет.
+How well ___!|she sings|does she sing|sings she|is she sing|В восклицании прямой порядок слов.
+They are ___ nice people!|such|so|such a|how|People – множественное число: such без a.
+___ pity!|What a|How|What|Such|Устойчивое: What a pity! «Как жаль!»
+___ honest man!|What an|What a|How|What|Honest: h не читается, поэтому an.
+There were ___ many people there!|so|such|how|what|С many/much/few/little используем so.`,
+"Direct / Indirect speech":`
+He said, "I am tired." → He said that he ___ tired.|was|is|has been|will be|Сдвиг времён: am → was.
+She said, "I will call you." → She said she ___ me.|would call|will call|called|calls|Сдвиг времён: will → would.
+He said, "I bought a car." → He said he ___ a car.|had bought|buys|has bought|would buy|Сдвиг времён: Past Simple → Past Perfect.
+She asked, "Where do you live?" → She asked me where I ___.|lived|do live|did live|live you|Прямой порядок слов и сдвиг времён.
+He asked, "Do you like tea?" → He asked ___ I liked tea.|if|that|what|do|Общий вопрос вводим через if / whether.
+"Open the window," she said. → She told me ___ the window.|to open|open|opening|opened|Приказ: tell somebody to do.
+"Don't touch it," he said. → He told me ___ it.|not to touch|don't touch|to not touching|didn't touch|Запрет: not to + V1.
+He ___ me that he was busy.|told|said|spoke|talked|tell + кому, а say требует to: said to me.
+She ___ that she was ill.|said|told|asked me|told to|Без адресата используем said.
+"I saw him yesterday." → She said she had seen him ___.|the day before|yesterday|tomorrow|the next day|yesterday → the day before.
+"I'll do it tomorrow." → He said he would do it ___.|the next day|the day before|yesterday|last day|tomorrow → the next day.
+"I can swim." → He said he ___ swim.|could|can|would can|had can|Сдвиг времён: can → could.
+"I am working now." → She said she was working ___.|then|now that|before|ago|now → then.
+"I have lost my key." → He said he ___ his key.|had lost|lose|will lose|was lost|Present Perfect → Past Perfect.
+The teacher said that water ___ at 100°C.|boils|is boiling|has boiled|will have boiled|Общеизвестный факт можно не сдвигать по времени.`,
+"Modal verbs":`
+You ___ smoke here. It's forbidden.|mustn't|needn't|don't have to|might|mustn't – запрет.
+You ___ come early, but you can if you want.|don't have to|mustn't|can't|shouldn't have|don't have to – «не обязательно».
+She ___ swim when she was four.|could|can|must|may|Умение в прошлом: could.
+You ___ see a doctor. You look ill.|should|would|needn't|might have|should – совет.
+He ___ be at home: the lights are on and I can hear him.|must|can't|mustn't|needn't|must – уверенное предположение.
+It ___ be Tom. He is in London now.|can't|must|should|mustn't to|can't – уверены, что это не так.
+___ I come in, please?|May|Must|Would|Need to|May I ...? – вежливая просьба разрешить.
+You ___ have told me earlier! Now it's too late.|should|must|can|need|should have + V3: упрёк о прошлом.
+I ___ get up early yesterday.|had to|must|have to|should|Необходимость в прошлом: had to.
+He ___ have forgotten. He always forgets.|must|should to|can|ought|must have + V3: «наверняка забыл».
+You ___ to help your parents.|ought|should|must|can|Из этих глаголов только ought идёт с to.
+I'm not sure, but it ___ rain later.|might|must|can't|has to|might – возможность без уверенности.
+She will ___ speak English well in a year.|be able to|can|could|able to|После will нельзя can: will be able to.
+When I was a child, I ___ play here every day.|used to|use to|was used to|am used to|used to + V1: привычка в прошлом.
+You ___ have bought milk. We already have a lot.|needn't|mustn't|can't|don't need|needn't have + V3: сделал, но было не нужно.`,
+"Infinitive":`
+I want ___ a doctor.|to become|become|becoming|became|want + to V1.
+She can ___ three languages.|speak|to speak|speaking|speaks|После can инфинитив без to.
+My mother made me ___ my room.|clean|to clean|cleaning|cleaned|make somebody + V1 без to.
+I was made ___ my room.|to clean|clean|cleaning|cleaned|В пассиве to возвращается: was made to do.
+Let me ___ you.|help|to help|helping|helped|let somebody + V1 без to.
+He decided ___ the job.|to leave|leave|leaving|left|decide + to V1.
+I want you ___ me.|to help|help|helping|that you help|Complex Object: want somebody to do.
+It's too cold ___ swimming.|to go|go|going|for go|too + прилагательное + to V1.
+He is old enough ___ a car.|to drive|drive|driving|for driving|прилагательное + enough + to V1.
+I don't know what ___.|to do|do|doing|to doing|Вопросительное слово + to V1.
+She promised ___ late.|not to be|to not being|don't be|not being|Отрицание: not to + V1.
+I came here ___ English.|to learn|for learn|learn|for to learn|Цель: to V1.
+He seems ___ now. Don't wake him.|to be sleeping|to sleeping|sleep|be sleeping|Действие сейчас: to be + V-ing.
+I'm sorry ___ you waiting so long.|to have kept|have kept|to keeping|keep|Действие раньше: to have + V3.
+I saw him ___ the street and go into the shop.|cross|to cross|crossed|crosses|see somebody + V1 без to: всё действие целиком.`,
+"Gerund":`
+I enjoy ___ books.|reading|to read|read|to reading|enjoy + V-ing.
+She is good at ___.|dancing|dance|to dance|danced|После предлога ставим V-ing.
+He stopped ___ last year, and now he feels healthier.|smoking|to smoke|smoke|smoked|stop doing: прекратить делать.
+We were tired, so we stopped ___ a rest.|to have|having|have|had|stop to do: остановиться, чтобы сделать.
+I look forward to ___ you.|seeing|see|saw|be seen|look forward to + V-ing: to здесь предлог.
+Would you mind ___ the window?|opening|to open|open|opened|mind + V-ing.
+___ is good for your health.|Swimming|Swim|Swam|To swimming|Герундий может быть подлежащим.
+It's no use ___ about it.|crying|to crying|cry|cried|It's no use + V-ing: «бесполезно».
+I can't help ___ when I see him.|laughing|to laugh|laugh|laughed|can't help + V-ing: «не могу не».
+He avoided ___ my question.|answering|to answer|answer|answered|avoid + V-ing.
+This film is worth ___.|watching|to watch|watch|being watch|be worth + V-ing.
+She left without ___ goodbye.|saying|to say|say|said|После without ставим V-ing.
+I'm used to ___ up early. It's easy for me.|getting|get|got|have got|be used to + V-ing: «привык».
+I remember ___ him when I was a child.|meeting|to meet|meet|met|remember doing: помню, как делал.
+He suggested ___ to the cinema.|going|to go|go|us to go|suggest + V-ing.`,
+"Participle":`
+The film was very ___. I fell asleep.|boring|bored|bore|to bore|-ing: какой предмет сам, «скучный».
+I was ___ with the film.|bored|boring|bore|being bore|-ed: что чувствует человек.
+The girl ___ by the window is my sister.|sitting|sat|sits|is sitting|Participle I: «сидящая».
+The book ___ by him became popular.|written|writing|wrote|was written|Participle II: «написанная».
+___ the work, he went home.|Having finished|Finished|Being finished|Having finish|Having + V3: сначала закончил, потом ушёл.
+The ___ window let in the cold air.|broken|breaking|broke|break|Participle II: «разбитое».
+___ down the street, I met an old friend.|Walking|Walked|Walk|Having walk|Participle I: «идя по улице».
+Not ___ the answer, she stayed silent.|knowing|known|knew|to knowing|Not + V-ing: «не зная».
+The news was ___. Everybody was shocked.|shocking|shocked|shock|shocks|Новость сама вызывает чувство: -ing.
+I am ___ in history.|interested|interesting|interest|interests|Чувство человека: interested in.
+Cars ___ in Japan are reliable.|made|making|are made|make|Participle II: «сделанные».
+I heard someone ___ in the next room when I woke up.|singing|sang|to sing|sings|hear somebody V-ing: действие в процессе.
+___ by a famous chef, the meal was delicious.|Cooked|Cooking|Having cooked|Cook|Пассивный смысл: еда приготовлена.
+Who is that man ___ a black hat?|wearing|worn|wears|wore|Participle I: «носящий, в шляпе».
+The weather ___ fine, we went for a walk.|being|been|was|is|Независимый причастный оборот: существительное + being.`,
+"Prepositions":`
+I was born ___ 2005.|in|on|at|by|С годами ставим in.
+The meeting is ___ Monday.|on|in|at|to|С днями недели ставим on.
+The lesson starts ___ nine o'clock.|at|in|on|for|С точным временем ставим at.
+She is afraid ___ dogs.|of|from|with|by|be afraid of.
+It depends ___ the weather.|on|from|of|with|depend on: не from.
+I've been waiting ___ you for an hour.|for|-|to|on|wait for somebody.
+I've lived here ___ 2010.|since|for|from|during|since + момент начала.
+We have been friends ___ ten years.|for|since|during|from|for + период времени.
+She is married ___ a doctor.|to|with|on|for|be married to: не with.
+Listen ___ me, please.|to|-|for|at|listen to somebody.
+He arrived ___ London last night.|in|to|at|on|arrive in + город или страна.
+You must finish it ___ Friday at the latest.|by|until|in|since|by: «не позже, к сроку».
+The cat is on the floor, hiding ___ the bed.|under|on|above|between|under: «под».
+He sat ___ Anna and Kate.|between|among|from|through|Между двумя: between.
+I go to school ___ foot.|on|by|with|in|on foot, но by bus / by car.`
+};
+
+const TOPICS=Object.keys(RAW);
+const BANK=TOPICS.flatMap(t=>RAW[t].trim().split("\n").map(l=>{const p=l.split("|");return{t,q:p[0],a:p[1],w:p.slice(2,5),e:p.slice(5).join("|"),n:p.length}}));
+const app=document.getElementById("app");
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const btn=(text,cls,fn)=>{const b=el("button",cls,text);b.onclick=fn;return b};
+let best={};try{best=JSON.parse(localStorage.getItem("best"))||{}}catch{}
+const save=()=>{try{localStorage.setItem("best",JSON.stringify(best))}catch{}};
+const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
+let run;
+
+function home(){
+  const out=[el("h1","","Тесты по английскому"),el("p","mut","Выбери тему. Когда пройдёшь все, попробуй смешанный тест.")];
+  for(const t of TOPICS){
+    const b=btn("","topic",()=>start(t,BANK.filter(x=>x.t===t)));
+    b.append(el("span","",t),el("span","",best[t]!=null?"лучший: "+best[t]+"/15":"15 вопросов"));
+    out.push(b);
+  }
+  out.push(el("div","gap"),btn("Смешанный тест, 40 вопросов","main",mixed));
+  show(...out);
+}
+function mixed(){
+  // по 3 вопроса из каждой темы и ещё 4 случайных
+  const pick=[],rest=[];
+  for(const t of TOPICS){const s=shuffle(BANK.filter(x=>x.t===t));pick.push(...s.slice(0,3));rest.push(...s.slice(3))}
+  start("Смешанный тест",pick.concat(shuffle(rest).slice(0,4)));
+}
+function start(name,qs,retry){run={name,qs:shuffle(qs),i:0,ok:0,wrong:[],retry};ask()}
+function ask(){
+  const {qs,i,name}=run,x=qs[i];
+  const top=el("div","top");top.append(btn("← Темы","",home),el("span","mut",(i+1)+" / "+qs.length));
+  const bar=el("div","bar"),f=el("i");f.style.width=(i/qs.length*100)+"%";bar.append(f);
+  const after=el("div");after.setAttribute("aria-live","polite");
+  const opts=shuffle([x.a,...x.w]).map(o=>btn(o==="-"?"(без предлога)":o,"",e=>{
+    const right=o===x.a;
+    opts.forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add("good")});
+    if(right)run.ok++;else{e.currentTarget.classList.add("bad");run.wrong.push(x)}
+    after.append(el("div","ex "+(right?"good":"bad"),(right?"Верно! ":"Неверно. Правильно: "+x.a+". ")+x.e));
+    const n=btn(i+1<qs.length?"Дальше":"Результат","main",()=>{run.i++;run.i<qs.length?ask():end()});
+    after.append(n);n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"});
+  }));
+  opts.forEach(b=>{if(b.textContent===x.a)b.dataset.ok=1});
+  show(top,bar,el("p","mut",name),el("div","q",x.q),...opts,after);
+}
+function end(){
+  const {name,qs,ok,wrong,retry}=run;
+  if(!retry&&TOPICS.includes(name)&&ok>(best[name]??-1)){best[name]=ok;save()}
+  const p=ok/qs.length;
+  const out=[el("h1","",name),el("div","big",ok+" / "+qs.length),el("p","",p===1?"Без единой ошибки!":p>=.8?"Отлично, тема почти готова.":p>=.6?"Хорошо, но ошибки стоит повторить.":"Повтори ошибки и попробуй ещё раз.")];
+  if(wrong.length){
+    if(new Set(qs.map(x=>x.t)).size>1){
+      out.push(el("p","mut","Где были ошибки:"));
+      const c={};wrong.forEach(x=>c[x.t]=(c[x.t]||0)+1);
+      Object.entries(c).sort((a,b)=>b[1]-a[1]).forEach(([t,n])=>{const r=el("div","weak");r.append(el("span","",t),el("b","",n));out.push(r)});
+      out.push(el("div","gap"));
+    }
+    out.push(btn("Повторить ошибки ("+wrong.length+")","main",()=>start(name,wrong,true)));
+  }
+  out.push(btn("К списку тем","",home));
+  show(...out);
+}
+home();
+</script>
+</body>
+</html>
