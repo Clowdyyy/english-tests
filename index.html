@@ -30,6 +30,10 @@ button:disabled{cursor:default;opacity:1}
 .big{font-size:52px;font-weight:700;line-height:1.1;margin:12px 0}
 .weak{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:10px 0}
 .gap{height:14px}
+.hearts{font-size:30px;letter-spacing:6px;margin-top:8px}
+.hearts span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.hearts span{animation:beat 1.6s ease-in-out infinite}.hearts span:nth-child(2){animation-delay:.2s}.hearts span:nth-child(3){animation-delay:.4s}}
+@keyframes beat{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.2)}}
 </style>
 </head>
 <body>
@@ -240,10 +244,11 @@ const btn=(text,cls,fn)=>{const b=el("button",cls,text);b.onclick=fn;return b};
 let best={};try{best=JSON.parse(localStorage.getItem("best"))||{}}catch{}
 const save=()=>{try{localStorage.setItem("best",JSON.stringify(best))}catch{}};
 const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
+const hearts=()=>{const d=el("div","hearts");d.setAttribute("aria-hidden","true");d.append(...["💗","💛","💗"].map(h=>el("span","",h)));return d};
 let run;
 
 function home(){
-  const out=[el("h1","","Тесты для моей любимой 💛"),el("p","mut","Выбери тему. Когда пройдёшь все, попробуй смешанный тест. У тебя всё получится!")];
+  const out=[hearts(),el("h1","","Тесты для моей любимой"),el("p","mut","Выбери тему. Когда пройдёшь все, попробуй смешанный тест. У тебя всё получится!")];
   for(const t of TOPICS){
     const b=btn("","topic",()=>start(t,BANK.filter(x=>x.t===t)));
     b.append(el("span","",t),el("span","",best[t]!=null?"лучший: "+best[t]+"/15":"15 вопросов"));
@@ -268,7 +273,7 @@ function ask(){
     const right=o===x.a;
     opts.forEach(b=>{b.disabled=true;if(b.dataset.ok)b.classList.add("good")});
     if(right)run.ok++;else{e.currentTarget.classList.add("bad");run.wrong.push(x)}
-    after.append(el("div","ex "+(right?"good":"bad"),(right?"Верно! ":"Неверно. Правильно: "+x.a+". ")+x.e));
+    after.append(el("div","ex "+(right?"good":"bad"),(right?"Верно! 💛 ":"Неверно. Правильно: "+x.a+". ")+x.e));
     const n=btn(i+1<qs.length?"Дальше":"Результат","main",()=>{run.i++;run.i<qs.length?ask():end()});
     after.append(n);n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"});
   }));
@@ -279,7 +284,7 @@ function end(){
   const {name,qs,ok,wrong,retry}=run;
   if(!retry&&TOPICS.includes(name)&&ok>(best[name]??-1)){best[name]=ok;save()}
   const p=ok/qs.length;
-  const out=[el("h1","",name),el("div","big",ok+" / "+qs.length),el("p","",p===1?"Без единой ошибки!":p>=.8?"Отлично, тема почти готова.":p>=.6?"Хорошо, но ошибки стоит повторить.":"Повтори ошибки и попробуй ещё раз.")];
+  const out=[hearts(),el("h1","",name),el("div","big",ok+" / "+qs.length),el("p","",p===1?"Без единой ошибки!":p>=.8?"Отлично, тема почти готова.":p>=.6?"Хорошо, но ошибки стоит повторить.":"Повтори ошибки и попробуй ещё раз.")];
   if(wrong.length){
     if(new Set(qs.map(x=>x.t)).size>1){
       out.push(el("p","mut","Где были ошибки:"));
