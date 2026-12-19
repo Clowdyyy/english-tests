@@ -284,7 +284,7 @@ function end(){
   const {name,qs,ok,wrong,retry}=run;
   if(!retry&&TOPICS.includes(name)&&ok>(best[name]??-1)){best[name]=ok;save()}
   const p=ok/qs.length;
-  const out=[hearts(),el("h1","",name),el("div","big",ok+" / "+qs.length),el("p","",p===1?"Без единой ошибки!":p>=.8?"Отлично, тема почти готова.":p>=.6?"Хорошо, но ошибки стоит повторить.":"Повтори ошибки и попробуй ещё раз.")];
+  const out=[hearts(),el("h1","","Ты молодец, Жасмин! 💛"),el("p","mut",name),el("div","big",ok+" / "+qs.length),el("p","",p===1?"Без единой ошибки!":p>=.8?"Отлично, тема почти готова.":p>=.6?"Хорошо, но ошибки стоит повторить.":"Повтори ошибки и попробуй ещё раз.")];
   if(wrong.length){
     if(new Set(qs.map(x=>x.t)).size>1){
       out.push(el("p","mut","Где были ошибки:"));
