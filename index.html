@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Тесты по английскому</title>
+<title>Тесты для любимой 💛</title>
+<meta property="og:title" content="Тесты для любимой 💛">
+<meta property="og:description" content="Английский: 12 тем и смешанный тест">
 <style>
 :root{--bg:#f4f6f3;--card:#fff;--ink:#1d2b26;--mut:#5d6b65;--line:#d5ddd8;--acc:#1f6f54;--ok:#dcf2e3;--okl:#2c8a55;--no:#fbe1de;--nol:#c0473a}
 @media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1e2724;--ink:#e8efeb;--mut:#9fafa7;--line:#35423d;--acc:#2f8a69;--ok:#1d4030;--okl:#55c288;--no:#4a2522;--nol:#ee8578}}
@@ -241,7 +243,7 @@ const show=(...n)=>{app.replaceChildren(...n);scrollTo(0,0)};
 let run;
 
 function home(){
-  const out=[el("h1","","Тесты по английскому"),el("p","mut","Выбери тему. Когда пройдёшь все, попробуй смешанный тест.")];
+  const out=[el("h1","","Тесты для моей любимой 💛"),el("p","mut","Выбери тему. Когда пройдёшь все, попробуй смешанный тест. У тебя всё получится!")];
   for(const t of TOPICS){
     const b=btn("","topic",()=>start(t,BANK.filter(x=>x.t===t)));
     b.append(el("span","",t),el("span","",best[t]!=null?"лучший: "+best[t]+"/15":"15 вопросов"));
